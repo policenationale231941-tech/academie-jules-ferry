@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Admin — Académie Jules Ferry</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-admin">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="logo"><h1>Académie Jules Ferry</h1></a>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Accès administrateur</h2>
+    <p class="small">Seule l'adresse admin autorisée peut accéder aux fonctions sensibles.</p>
+
+    <div class="card form" style="max-width:520px;">
+      <label>Email administrateur</label>
+      <input id="adminEmail" placeholder="votre email admin">
+      <div style="margin-top:10px;">
+        <button id="adminLoginBtn" class="btn">Se connecter</button>
+        <span id="adminStatus" class="small" style="margin-left:10px;"></span>
+      </div>
+    </div>
+
+    <!-- Dashboard local (simulé) -->
+    <div id="adminDashboard" class="card" style="display:none; margin-top:18px;">
+      <h4>Tableau de bord (simulé)</h4>
+      <p class="small">Actions disponibles :</p>
+      <ul class="small">
+        <li>Modifier les tarifs (visuel)</li>
+        <li>Activer / Désactiver la réduction de Noël</li>
+        <li>Ajouter un établissement partenaire</li>
+      </ul>
+
+      <!-- simple controls (client-side) -->
+      <div style="margin-top:12px;">
+        <label>Réduction active ?</label>
+        <select id="promoToggle">
+          <option value="1">Oui</option>
+          <option value="0">Non</option>
+        </select>
+
+        <label style="display:block; margin-top:8px;">Texte promo</label>
+        <input id="promoText" value="🎄 Réduction de Noël : -30% sur tous les hébergements jusqu'au 31 décembre !" style="width:100%;"/>
+
+        <div style="margin-top:10px;">
+          <button class="btn" onclick="applyPromo()">Appliquer</button>
+          <span id="promoMsg" class="small" style="margin-left:10px;"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">Admin — Académie Jules Ferry</footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    function applyPromo(){
+      const active = document.getElementById('promoToggle').value;
+      const text = document.getElementById('promoText').value;
+      // store in localStorage and update UI (simulé)
+      localStorage.setItem('ajf_promo_active', active);
+      localStorage.setItem('ajf_promo_text', text);
+      document.getElementById('promoMsg').textContent = "Sauvegardé (local)";
+      // reflect immediately on page (if ribbon present)
+      const ribbon = document.querySelector('.ribbon');
+      if(active === "1"){
+        if(ribbon) ribbon.textContent = text;
+        else{
+          const r = document.createElement('div'); r.className='ribbon'; r.textContent = text;
+          document.body.insertBefore(r, document.body.firstChild);
+        }
+      } else {
+        if(ribbon) ribbon.remove();
+      }
+    }
+
+    // load saved promo
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const savedActive = localStorage.getItem('ajf_promo_active');
+      const savedText = localStorage.getItem('ajf_promo_text');
+      if(savedActive !== null){
+        document.getElementById('promoToggle').value = savedActive;
+        document.getElementById('promoText').value = savedText || '';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Héberger un collège — Académie Jules Ferry</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-hebergement">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="logo"><h1>Académie Jules Ferry</h1></a>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Nos services</a>
+        <a href="etablissements.html">Établissements</a>
+        <a href="recrutement.html">Recrutement</a>
+        <a href="admin.html" class="btn-admin">Espace admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Héberger votre Pronote (DEMO)</h2>
+    <p class="small">Nous fournissons une instance de démonstration pour visualiser l'interface et tester l'intégration.</p>
+
+    <div style="display:flex; gap:18px; margin-top:18px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:320px;">
+        <div class="card">
+          <h4>Tarifs (Noël : -30% appliqué)</h4>
+          <p class="small">Offre limitée — voir conditions.</p>
+          <ul class="small" style="margin-top:8px;">
+            <li>Formule Collège : <strong>15 €/mois → 10.50 €/mois</strong></li>
+            <li>Formule Lycée : <strong>20 €/mois → 14 €/mois</strong></li>
+          </ul>
+        </div>
+
+        <div class="card form" style="margin-top:18px;">
+          <h4>Demande d'hébergement</h4>
+          <form data-ajax="true" data-type="hebergement" action="send_mail.php" method="post">
+            <label>Nom du collège</label>
+            <input name="college" required>
+            <label>Contact principal (email)</label>
+            <input name="email" type="email" required>
+            <label>Lien Discord (facultatif)</label>
+            <input name="discord">
+            <label>Message / besoins</label>
+            <textarea name="message" rows="4"></textarea>
+            <input type="hidden" name="form_type" value="hebergement_request">
+            <div class="form-status small" style="margin-top:8px;"></div>
+            <button type="submit">Soumettre la demande</button>
+          </form>
+        </div>
+      </div>
+
+      <div style="flex:1; min-width:320px;">
+        <div class="card">
+          <h4>Démo Pronote</h4>
+          <p class="small">Aperçu visuel non connecté à des données réelles.</p>
+          <div style="background:#f0f7ff;border-radius:8px;padding:12px;margin-top:10px;">
+            <strong>Emploi du temps</strong><div class="small" style="margin-top:6px;">Lundi • Mardi • Mercredi…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">Académie Jules Ferry — Services numériques</footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

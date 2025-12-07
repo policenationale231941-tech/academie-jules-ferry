@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Recrutement — Académie Jules Ferry</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-recrutement">
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="logo"><h1>Académie Jules Ferry</h1></a>
+      <nav class="nav">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Nos services</a>
+        <a href="hebergement.html">Héberger un collège</a>
+        <a href="etablissements.html">Établissements</a>
+        <a href="admin.html" class="btn-admin">Espace admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Postes disponibles</h2>
+    <p class="small">Nous recrutons uniquement pour des postes internes à l’académie (support, technique, administration).</p>
+
+    <div class="grid" style="margin-top:18px;">
+      <div class="card">
+        <h4>Support technique</h4>
+        <p class="small">Assistance pour les établissements hébergés.</p>
+      </div>
+      <div class="card">
+        <h4>Administrateur Plateforme</h4>
+        <p class="small">Gestion des instances et sécurité.</p>
+      </div>
+      <div class="card">
+        <h4>Modérateur / Liaison</h4>
+        <p class="small">Gestion des demandes et communication.</p>
+      </div>
+    </div>
+
+    <div class="card form" style="margin-top:18px;">
+      <h4>Postuler</h4>
+      <form data-ajax="true" data-type="recrutement" action="send_mail.php" method="post">
+        <label>Nom complet</label>
+        <input name="nom" required>
+        <label>Email</label>
+        <input name="email" type="email" required>
+        <label>Poste souhaité</label>
+        <select name="poste">
+          <option>Support technique</option>
+          <option>Administrateur plateforme</option>
+          <option>Modérateur / Liaison</option>
+        </select>
+        <label>Message / CV (lien)</label>
+        <input name="message" placeholder="lien vers CV / portfolio">
+        <input type="hidden" name="form_type" value="recrutement">
+        <div class="form-status small" style="margin-top:8px;"></div>
+        <button type="submit">Envoyer la candidature</button>
+      </form>
+    </div>
+
+    <footer class="footer">Académie Jules Ferry — Recrutement</footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
